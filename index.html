@@ -34,8 +34,8 @@
    <article class="card span8"><div class="cardtitle"><h3>Trạng thái kết nối</h3><span class="pill">THIẾT BỊ NÀY</span></div><div class="connection"><div class="signal">⌁</div><div><strong id="netMetric">Đang kiểm tra…</strong><small id="netDetail">Trạng thái kết nối Internet</small></div></div><div class="stats" style="margin-top:18px"><div class="stat"><label>Địa chỉ IP nội bộ</label><strong style="font-size:15px">Chưa khả dụng</strong></div><div class="stat"><label>Gateway</label><strong style="font-size:15px">Cần Android</strong></div><div class="stat"><label>Thiết bị phát hiện</label><strong style="font-size:15px">—</strong></div></div><div class="notice">Đây là bản giao diện web. Trình duyệt không cung cấp quyền quét LAN, đọc MAC, SSID hoặc thông tin Wi-Fi hệ thống. Các mục này cần bản Android native.</div></article>
    <article class="card span4"><div class="cardtitle"><h3>Thông tin phiên</h3><div class="miniico">◈</div></div><div class="rows"><div class="item"><div><b>Nền tảng</b><small id="platform">Trình duyệt</small></div><span class="pill">WEB</span></div><div class="item"><div><b>Kết nối</b><small>navigator.onLine</small></div><b id="onlineText">—</b></div><div class="item"><div><b>Giao diện</b><small>Net247 Analyzer</small></div><b>2.0</b></div></div></article>
    <article class="card all"><div class="cardtitle"><h3>Công cụ truy cập nhanh</h3><span class="muted tiny">CHỌN CHỨC NĂNG</span></div><div class="toolgrid">
-    <button class="tool" data-go="devices"><i>▤</i><b>Quét thiết bị LAN</b><small>Danh sách thiết bị trong mạng</small></button>
-    <button class="tool" data-go="wifi"><i>◉</i><b>Phân tích Wi-Fi</b><small>Sóng, kênh và bảo mật</small></button>
+    <button class="tool" data-go="devices"><i>▤</i><b>Sổ thiết bị LAN</b><small>Quản lý thiết bị trong mạng</small></button>
+    <button class="tool" data-go="wifi"><i>◉</i><b>Thông tin kết nối</b><small>Thông số trình duyệt cung cấp</small></button>
     <button class="tool" data-go="diagnostics"><i>⌁</i><b>Kiểm tra Internet</b><small>Đo khả năng truy cập</small></button>
     <button class="tool" data-go="tools"><i>▦</i><b>Tính subnet IPv4</b><small>Network, broadcast, host</small></button>
     <button class="tool" data-go="tools"><i>⌂</i><b>Thông tin Router</b><small>Gateway và mạng nội bộ</small></button>
@@ -114,6 +114,7 @@ function online(){
  $('netDetail').textContent=ok?'Trình duyệt báo thiết bị đang online':'Thiết bị hiện đang ngoại tuyến';
  $('onlineText').textContent=ok?'Online':'Offline';
  $('diagOnline').textContent=ok?'Online':'Offline';
+ $('wifiOnline').textContent=ok?'Online':'Offline';
 }
 window.addEventListener('online',online);
 window.addEventListener('offline',online);
@@ -214,6 +215,9 @@ $('macBtn').onclick=()=>{
  const multicast=(first&1)!==0,local=(first&2)!==0;
  $('macResult').textContent='Chuẩn hóa: '+octets.join(':')+'. Loại: '+(multicast?'Multicast':'Unicast')+'. Quản trị: '+(local?'Locally administered':'Globally unique bit')+'.';
 };
+$('ipInfoInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('ipInfoBtn').click();});
+$('macInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('macBtn').click();});
+$('urlInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('urlBtn').click();});
 $('urlBtn').onclick=()=>{
  try{
   let value=$('urlInput').value.trim();if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(value))value='https://'+value;
@@ -227,26 +231,27 @@ $('urlBtn').onclick=()=>{
 $('stabilityBtn').onclick=async()=>{
  const btn=$('stabilityBtn'),out=$('stabilityResult');
  btn.disabled=true;btn.textContent='Đang kiểm tra…';
- const times=[];let failed=0;
+ const times=[];let failed=0;const results=[];
  out.textContent='Đang gửi 5 yêu cầu HTTPS, vui lòng chờ…';
- for(let i=0;i<5;i++){
-  const start=performance.now();
-  try{
-   const url='https://www.cloudflare.com/cdn-cgi/trace?net247='+Date.now()+'-'+i;
-   const controller=new AbortController();
-   const timer=setTimeout(()=>controller.abort(),6000);
-   try{await fetch(url,{mode:'no-cors',cache:'no-store',signal:controller.signal});times.push(Math.round(performance.now()-start));}
-   finally{clearTimeout(timer);}
-  }catch(e){failed++;}
-  out.textContent='Đã hoàn thành '+(i+1)+'/5 lượt…';
-  if(i<4) await new Promise(resolve=>setTimeout(resolve,350));
- }
- const ok=times.length,avg=ok?Math.round(times.reduce((a,b)=>a+b,0)/ok):0;
- $('stableSuccess').textContent=ok+'/5';
- $('stableAvg').textContent=ok?avg+' ms':'—';
- $('stableGrade').textContent=ok===5?(avg<250?'Tốt':'Có độ trễ'):(ok>=3?'Chập chờn':'Kém');
- out.textContent='Thời gian từng lượt: '+(times.length?times.map((t,i)=>'#'+(i+1)+' '+t+' ms').join(' · '):'Không có lượt thành công')+'. Thất bại: '+failed+'. Đây là thời gian hoàn tất yêu cầu HTTPS, không phải ping ICMP.';
- btn.disabled=false;btn.textContent='↻ Kiểm tra lại';
+ try{
+  for(let i=0;i<5;i++){
+   const start=performance.now();
+   try{
+    const url='https://www.cloudflare.com/cdn-cgi/trace?net247='+Date.now()+'-'+i;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),6000);
+    try{await fetch(url,{mode:'no-cors',cache:'no-store',signal:controller.signal});const ms=Math.round(performance.now()-start);times.push(ms);results.push('#'+(i+1)+' '+ms+' ms');}
+    finally{clearTimeout(timer);}
+   }catch(e){failed++;results.push('#'+(i+1)+' lỗi');}
+   out.textContent='Đã hoàn thành '+(i+1)+'/5 lượt…';
+   if(i<4) await new Promise(resolve=>setTimeout(resolve,350));
+  }
+  const ok=times.length,avg=ok?Math.round(times.reduce((a,b)=>a+b,0)/ok):0;
+  $('stableSuccess').textContent=ok+'/5';
+  $('stableAvg').textContent=ok?avg+' ms':'—';
+  $('stableGrade').textContent=ok===5?(avg<250?'Tốt':'Có độ trễ'):(ok>=3?'Chập chờn':'Kém');
+  out.textContent='Kết quả: '+results.join(' · ')+'. Thành công: '+ok+'/5. Đây là thời gian hoàn tất yêu cầu HTTPS, không phải ping ICMP.';
+ }finally{btn.disabled=false;btn.textContent='↻ Kiểm tra lại';}
 };
 
 
