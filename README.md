@@ -4,9 +4,9 @@
 
 ## Chạy thử
 - Repository này dùng GitHub Pages.
-- Vào **Settings → Pages**.
-- Chọn **Deploy from a branch**, branch `main`, folder `/ (root)`.
-- Mở URL GitHub Pages sau khi GitHub hoàn tất triển khai.
+- Vào **Settings → Pages** và chọn **Source: GitHub Actions** (chỉ cần thiết lập lần đầu).
+- Workflow `.github/workflows/pages.yml` sẽ tự triển khai mỗi khi cập nhật nhánh `main`.
+- Địa chỉ dự kiến: https://vodanhhp.github.io/Net247/ (chờ lần deploy đầu tiên hoàn tất).
 
 ## Hiện có
 - Giao diện dashboard responsive, tối ưu màn hình điện thoại.
