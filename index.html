@@ -288,7 +288,7 @@ const commonPorts={
 20:['FTP Data','TCP','Truyền dữ liệu FTP.'],21:['FTP Control','TCP','Kênh điều khiển FTP.'],22:['SSH','TCP','Đăng nhập và quản trị máy chủ từ xa an toàn.'],23:['Telnet','TCP','Truy cập dòng lệnh từ xa; không mã hóa.'],25:['SMTP','TCP','Gửi thư điện tử giữa các máy chủ.'],53:['DNS','TCP/UDP','Phân giải tên miền.'],67:['DHCP Server','UDP','Máy chủ cấp phát cấu hình IP.'],68:['DHCP Client','UDP','Máy khách nhận cấu hình IP.'],80:['HTTP','TCP','Truy cập web không mã hóa TLS.'],110:['POP3','TCP','Nhận thư điện tử.'],123:['NTP','UDP','Đồng bộ thời gian mạng.'],143:['IMAP','TCP','Truy cập và đồng bộ hộp thư.'],161:['SNMP','UDP','Giám sát và quản lý thiết bị mạng.'],443:['HTTPS','TCP','Truy cập web bảo mật qua TLS.'],445:['SMB','TCP','Chia sẻ tệp và máy in trong mạng Windows.'],3306:['MySQL','TCP','Cơ sở dữ liệu MySQL.'],3389:['RDP','TCP','Điều khiển máy tính Windows từ xa.'],5432:['PostgreSQL','TCP','Cơ sở dữ liệu PostgreSQL.'],8080:['HTTP Proxy / Alt','TCP','Cổng web thay thế thường dùng cho proxy hoặc máy chủ thử nghiệm.'],8443:['HTTPS Alt','TCP','Cổng HTTPS thay thế thường gặp.']};
 function lookupPort(){
  const raw=$('portInput').value.trim();
- if(!/^\\d{1,5}$/.test(raw)||Number(raw)<1||Number(raw)>65535){$('portResult').textContent='Số cổng phải nằm trong khoảng 1–65535.';return;}
+ if(!/^\d{1,5}$/.test(raw)||Number(raw)<1||Number(raw)>65535){$('portResult').textContent='Số cổng phải nằm trong khoảng 1–65535.';return;}
  const p=Number(raw),d=commonPorts[p];
  $('portResult').textContent=d?'Cổng '+p+' · '+d[0]+' · '+d[1]+' · '+d[2]:'Cổng '+p+' chưa có trong danh mục tham khảo của Net247. Cổng có thể được ứng dụng tùy chỉnh sử dụng.';
 }
