@@ -44,7 +44,17 @@
   </div>
  </section>
 
- <section class="page" id="devices"><div class="heading"><div><div class="eyebrow">LOCAL NETWORK</div><h1>Thiết bị LAN</h1><p>Quản lý các thiết bị đang kết nối cùng mạng nội bộ.</p></div></div><div class="grid"><article class="card all"><div class="cardtitle"><h3>Danh sách thiết bị</h3><span class="pill">CHƯA QUÉT</span></div><div class="empty"><div class="big">▤</div><b>Chưa có dữ liệu thiết bị</b><p class="tiny">Cần ứng dụng Android native để quét mạng nội bộ và hiển thị IP, tên máy, MAC (nếu hệ điều hành cho phép).</p><button class="btn" disabled>Chờ tích hợp Android</button></div><div class="notice">Net247 chỉ quét các thiết bị trên mạng bạn sở hữu hoặc được ủy quyền. Không dò mật khẩu hay truy cập trái phép.</div></article></div></section>
+ <section class="page" id="devices"><div class="heading"><div><div class="eyebrow">LOCAL NETWORK</div><h1>Thiết bị LAN</h1><p>Tạo sổ quản lý các thiết bị trong mạng nội bộ của bạn.</p></div></div><div class="grid">
+<article class="card span6"><div class="cardtitle"><h3>Thêm thiết bị</h3><span class="pill">QUẢN LÝ THỦ CÔNG</span></div>
+<div class="field"><label for="devName">Tên thiết bị *</label><input id="devName" placeholder="Ví dụ: Máy tính phòng khách"></div>
+<div class="field"><label for="devIp">Địa chỉ IPv4 *</label><input id="devIp" placeholder="192.168.1.20" inputmode="decimal"></div>
+<div class="field"><label for="devMac">Địa chỉ MAC (không bắt buộc)</label><input id="devMac" placeholder="AA:BB:CC:DD:EE:FF"></div>
+<div class="field"><label for="devType">Loại thiết bị</label><select id="devType"><option>Máy tính</option><option>Điện thoại</option><option>Router / Access Point</option><option>Camera</option><option>Máy in</option><option>TV / IoT</option><option>Khác</option></select></div>
+<div class="field"><label for="devNote">Ghi chú</label><input id="devNote" placeholder="Vị trí, người sử dụng..."></div>
+<div class="field"><button class="btn" id="saveDeviceBtn">＋ Lưu thiết bị</button><button class="btn ghost" id="cancelDeviceEdit" style="display:none">Hủy sửa</button></div>
+<div class="result" id="deviceFormResult">Dữ liệu lưu cục bộ trên trình duyệt này, không tự đồng bộ lên cloud.</div></article>
+<article class="card span6"><div class="cardtitle"><h3>Tổng quan sổ thiết bị</h3><span class="pill">LOCAL STORAGE</span></div><div class="stats"><div class="stat"><label>Tổng thiết bị</label><strong id="deviceCount">0</strong></div><div class="stat"><label>Địa chỉ IP</label><strong id="deviceIpCount">0</strong></div><div class="stat"><label>Có MAC</label><strong id="deviceMacCount">0</strong></div></div><div class="field" style="margin-top:14px"><input id="deviceSearch" placeholder="Tìm theo tên, IP, MAC, loại..."></div><div class="field"><button class="btn ghost" id="exportDevicesBtn">Xuất JSON</button><button class="btn ghost" id="exportDevicesCsvBtn">Xuất CSV</button><label class="btn ghost" for="importDevicesFile">Nhập JSON</label><input id="importDevicesFile" type="file" accept="application/json,.json" style="display:none"></div><div class="notice">Sổ thiết bị chỉ lưu trên trình duyệt và thiết bị đang sử dụng. Hãy xuất JSON để sao lưu hoặc chuyển sang máy khác.</div></article>
+<article class="card all"><div class="cardtitle"><h3>Danh sách thiết bị đã lưu</h3><span class="pill" id="deviceListStatus">0 THIẾT BỊ</span></div><div id="deviceList" class="rows"><div class="empty"><b>Chưa có thiết bị</b><p class="tiny">Thêm thiết bị bằng biểu mẫu bên trên.</p></div></div><div class="notice">Danh sách này do bạn tự khai báo, không phải kết quả quét LAN trực tiếp. Chức năng tự phát hiện thiết bị cần APK Android native.</div></article></div></section>
 
  <section class="page" id="wifi"><div class="heading"><div><div class="eyebrow">WIRELESS ANALYSIS</div><h1>Phân tích Wi-Fi</h1><p>Thông tin mạng không dây và chất lượng tín hiệu.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Thông tin điểm truy cập</h3><div class="miniico">◉</div></div><div class="rows"><div class="item"><div><b>Loại kết nối ước tính</b><small>Network Information API</small></div><strong id="connType">Đang đọc…</strong></div><div class="item"><div><b>Tốc độ tải xuống ước tính</b><small>Do trình duyệt cung cấp</small></div><strong id="connDown">—</strong></div><div class="item"><div><b>Độ trễ ước tính</b><small>Không phải ping đo trực tiếp</small></div><strong id="connRtt">—</strong></div><div class="item"><div><b>Chế độ tiết kiệm dữ liệu</b></div><strong id="connSave">—</strong></div></div><div class="notice">Các giá trị trên do trình duyệt ước tính, không phải phép đo sóng Wi-Fi. SSID, BSSID, kênh và RSSI vẫn cần quyền Android native.</div></article><article class="card span6"><div class="cardtitle"><h3>Phân tích tín hiệu</h3><div class="miniico">▥</div></div><div class="rows"><div class="item"><b>Trạng thái online</b><strong id="wifiOnline">—</strong></div><div class="item"><b>IP công khai</b><strong id="publicIp">Đang tra cứu…</strong></div><div class="item"><b>Trình duyệt hỗ trợ API mạng</b><strong id="apiSupport">—</strong></div></div><div class="field"><button class="btn ghost" id="refreshNetworkInfo">↻ Cập nhật thông tin</button></div><div class="result" id="networkInfoResult">Thông tin mạng được lấy trực tiếp từ trình duyệt và dịch vụ IP công khai.</div></article></div></section>
 
@@ -205,6 +215,64 @@ $('stabilityBtn').onclick=async()=>{
  btn.disabled=false;btn.textContent='↻ Kiểm tra lại';
 };
 
+
+
+const DEVICE_STORE_KEY='net247_lan_devices_v1';
+let deviceEditId=null;
+function loadDevices(){try{const v=JSON.parse(localStorage.getItem(DEVICE_STORE_KEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
+function saveDevices(list){localStorage.setItem(DEVICE_STORE_KEY,JSON.stringify(list));}
+function validMac(v){return !v||/^([0-9a-fA-F]{2}[:-]){5}[0-9a-fA-F]{2}$/.test(v.trim());}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function resetDeviceForm(){deviceEditId=null;['devName','devIp','devMac','devNote'].forEach(id=>$(id).value='');$('devType').selectedIndex=0;$('saveDeviceBtn').textContent='＋ Lưu thiết bị';$('cancelDeviceEdit').style.display='none';}
+function renderDevices(){
+ const list=loadDevices(),q=$('deviceSearch').value.trim().toLowerCase();
+ $('deviceCount').textContent=list.length;$('deviceIpCount').textContent=list.filter(x=>x.ip).length;$('deviceMacCount').textContent=list.filter(x=>x.mac).length;
+ $('deviceListStatus').textContent=list.length+' THIẾT BỊ';
+ const filtered=list.filter(x=>[x.name,x.ip,x.mac,x.type,x.note].join(' ').toLowerCase().includes(q));
+ $('deviceList').innerHTML=filtered.length?filtered.map(x=>'<div class="item"><div style="min-width:0;flex:1"><b>'+escapeHtml(x.name)+'</b><small>'+escapeHtml(x.type)+' · '+escapeHtml(x.ip)+(x.mac?' · '+escapeHtml(x.mac):'')+'</small>'+(x.note?'<small>'+escapeHtml(x.note)+'</small>':'')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ghost" data-edit-device="'+x.id+'">Sửa</button><button class="btn ghost" data-delete-device="'+x.id+'">Xóa</button></div></div>').join(''):'<div class="empty"><b>'+(list.length?'Không tìm thấy thiết bị':'Chưa có thiết bị')+'</b><p class="tiny">'+(list.length?'Thử từ khóa khác.':'Thêm thiết bị bằng biểu mẫu bên trên.')+'</p></div>';
+ $('deviceList').querySelectorAll('[data-edit-device]').forEach(b=>b.onclick=()=>editDevice(b.dataset.editDevice));
+ $('deviceList').querySelectorAll('[data-delete-device]').forEach(b=>b.onclick=()=>deleteDevice(b.dataset.deleteDevice));
+}
+function editDevice(id){
+ const x=loadDevices().find(v=>v.id===id);if(!x)return;
+ deviceEditId=id;$('devName').value=x.name;$('devIp').value=x.ip;$('devMac').value=x.mac||'';$('devType').value=x.type;$('devNote').value=x.note||'';
+ $('saveDeviceBtn').textContent='Lưu thay đổi';$('cancelDeviceEdit').style.display='inline-flex';$('deviceFormResult').textContent='Đang sửa: '+x.name;
+ go('devices');$('devName').focus();
+}
+function deleteDevice(id){
+ const list=loadDevices(),x=list.find(v=>v.id===id);if(!x)return;
+ if(!confirm('Xóa thiết bị "'+x.name+'"?'))return;
+ saveDevices(list.filter(v=>v.id!==id));renderDevices();$('deviceFormResult').textContent='Đã xóa thiết bị.';
+}
+$('saveDeviceBtn').onclick=()=>{
+ const name=$('devName').value.trim(),ip=$('devIp').value.trim(),mac=$('devMac').value.trim();
+ if(!name){$('deviceFormResult').textContent='Vui lòng nhập tên thiết bị.';return;}
+ try{ipNum(ip);}catch(e){$('deviceFormResult').textContent='Địa chỉ IP không hợp lệ.';return;}
+ if(!validMac(mac)){$('deviceFormResult').textContent='Địa chỉ MAC không đúng định dạng.';return;}
+ const list=loadDevices();
+ if(list.some(x=>x.ip===ip&&x.id!==deviceEditId)){$('deviceFormResult').textContent='IP này đã có trong danh sách. Hãy kiểm tra lại.';return;}
+ const entry={id:deviceEditId||('dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),name,ip,mac,type:$('devType').value,note:$('devNote').value.trim(),updatedAt:new Date().toISOString()};
+ if(deviceEditId){const idx=list.findIndex(x=>x.id===deviceEditId);if(idx>=0)list[idx]=entry;}else list.unshift(entry);
+ try{saveDevices(list);resetDeviceForm();renderDevices();$('deviceFormResult').textContent='Đã lưu thiết bị trên trình duyệt này.';}catch(e){$('deviceFormResult').textContent='Không thể lưu dữ liệu: '+e.message;}
+};
+$('cancelDeviceEdit').onclick=()=>{resetDeviceForm();$('deviceFormResult').textContent='Đã hủy chỉnh sửa.';};
+$('deviceSearch').addEventListener('input',renderDevices);
+function downloadText(name,text,mime){const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
+$('exportDevicesBtn').onclick=()=>downloadText('net247-thiet-bi-lan.json',JSON.stringify(loadDevices(),null,2),'application/json');
+$('exportDevicesCsvBtn').onclick=()=>{
+ const rows=[['Tên thiết bị','IPv4','MAC','Loại','Ghi chú'],...loadDevices().map(x=>[x.name,x.ip,x.mac,x.type,x.note])];
+ const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ downloadText('net247-thiet-bi-lan.csv',csv,'text/csv;charset=utf-8');
+};
+$('importDevicesFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed))throw Error('Tệp phải chứa một danh sách JSON.');
+  const incoming=parsed.map(x=>{ipNum(String(x.ip||''));if(!String(x.name||'').trim())throw Error('Có thiết bị thiếu tên.');if(!validMac(String(x.mac||'')))throw Error('Có địa chỉ MAC không hợp lệ.');return {id:'dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,8),name:String(x.name).slice(0,100),ip:String(x.ip),mac:String(x.mac||''),type:String(x.type||'Khác'),note:String(x.note||''),updatedAt:new Date().toISOString()};});
+  const current=loadDevices(),byIp=new Map(current.map(x=>[x.ip,x]));incoming.forEach(x=>byIp.set(x.ip,x));saveDevices([...byIp.values()]);renderDevices();$('deviceFormResult').textContent='Đã nhập '+incoming.length+' thiết bị. IP trùng đã được cập nhật.';
+ }catch(err){$('deviceFormResult').textContent='Không nhập được tệp: '+err.message;}finally{e.target.value='';}
+};
+renderDevices();
 
 function updateBrowserNetwork(){
  const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
