@@ -50,7 +50,11 @@
 
  <section class="page" id="diagnostics"><div class="heading"><div><div class="eyebrow">NETWORK DIAGNOSTICS</div><h1>Chẩn đoán mạng</h1><p>Kiểm tra trạng thái Internet từ thiết bị hiện tại.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Kiểm tra truy cập máy chủ</h3><span class="pill">WEB TEST</span></div><p class="muted tiny">Thử gửi yêu cầu đến một địa chỉ web. Đây không phải phép đo ping ICMP.</p><div class="field"><input id="hostInput" value="https://www.google.com" aria-label="Địa chỉ kiểm tra"></div><div class="field"><button class="btn" id="checkBtn">Chạy kiểm tra</button></div><div class="result" id="checkResult">Sẵn sàng kiểm tra.</div></article><article class="card span6"><div class="cardtitle"><h3>Trạng thái thiết bị</h3><div class="miniico">⌁</div></div><div class="rows"><div class="item"><b>Kết nối Internet</b><strong id="diagOnline">—</strong></div><div class="item"><b>Trình duyệt</b><strong>Đang hoạt động</strong></div><div class="item"><b>Quét cổng / ping LAN</b><strong class="muted">Cần Android</strong></div></div></article><article class="card all"><div class="cardtitle"><h3>Kiểm tra độ ổn định kết nối</h3><span class="pill">5 LẦN THỬ</span></div><p class="muted tiny">Gửi 5 yêu cầu HTTPS nhỏ tới máy chủ kiểm tra. Kết quả phản ánh khả năng truy cập web, không phải ping ICMP.</p><div class="field"><button class="btn" id="stabilityBtn">▶ Bắt đầu kiểm tra</button></div><div class="stats" style="margin-top:12px"><div class="stat"><label>Yêu cầu thành công</label><strong id="stableSuccess">—</strong></div><div class="stat"><label>Độ trễ trung bình</label><strong id="stableAvg">—</strong></div><div class="stat"><label>Đánh giá</label><strong id="stableGrade">Chưa đo</strong></div></div><div class="result" id="stabilityResult">Nhấn bắt đầu để kiểm tra tính ổn định.</div></article></div></section>
 
- <section class="page" id="tools"><div class="heading"><div><div class="eyebrow">NETWORK UTILITIES</div><h1>Công cụ mạng</h1><p>Các tiện ích tính toán địa chỉ IPv4 và subnet.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Máy tính subnet IPv4</h3><span class="pill">HOẠT ĐỘNG</span></div><div class="field"><input id="ipInput" value="192.168.1.10" aria-label="Địa chỉ IPv4" placeholder="192.168.1.10"></div><div class="field"><select id="prefix" aria-label="Prefix mạng"><option value="24">/24 · 255.255.255.0</option><option value="16">/16 · 255.255.0.0</option><option value="25">/25 · 255.255.255.128</option><option value="26">/26 · 255.255.255.192</option><option value="27">/27 · 255.255.255.224</option><option value="28">/28 · 255.255.255.240</option><option value="29">/29 · 255.255.255.248</option><option value="30">/30 · 255.255.255.252</option><option value="8">/8 · 255.0.0.0</option></select><button class="btn" id="calcBtn">Tính toán</button></div><div class="result" id="subnetResult">Nhập IP và tiền tố mạng.</div></article><article class="card span6"><div class="cardtitle"><h3>Tra cứu DNS</h3><span class="pill">DNS OVER HTTPS</span></div><p class="muted tiny">Tra cứu bản ghi DNS công khai qua Cloudflare DNS.</p><div class="field"><input id="dnsInput" value="example.com" placeholder="Nhập tên miền, ví dụ example.com" aria-label="Tên miền cần tra cứu"></div><div class="field"><select id="dnsType" aria-label="Loại bản ghi"><option value="A">A · IPv4</option><option value="AAAA">AAAA · IPv6</option><option value="MX">MX · Mail</option><option value="TXT">TXT · Văn bản</option><option value="NS">NS · Name server</option><option value="CNAME">CNAME · Bí danh</option></select><button class="btn" id="dnsBtn">Tra cứu</button></div><div class="result" id="dnsResult">Nhập tên miền để tra cứu.</div></article></div></section>
+ <section class="page" id="tools"><div class="heading"><div><div class="eyebrow">NETWORK UTILITIES</div><h1>Công cụ mạng</h1><p>Các tiện ích tính toán địa chỉ IPv4 và subnet.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Máy tính subnet IPv4</h3><span class="pill">HOẠT ĐỘNG</span></div><div class="field"><input id="ipInput" value="192.168.1.10" aria-label="Địa chỉ IPv4" placeholder="192.168.1.10"></div><div class="field"><select id="prefix" aria-label="Prefix mạng"><option value="24">/24 · 255.255.255.0</option><option value="16">/16 · 255.255.0.0</option><option value="25">/25 · 255.255.255.128</option><option value="26">/26 · 255.255.255.192</option><option value="27">/27 · 255.255.255.224</option><option value="28">/28 · 255.255.255.240</option><option value="29">/29 · 255.255.255.248</option><option value="30">/30 · 255.255.255.252</option><option value="8">/8 · 255.0.0.0</option></select><button class="btn" id="calcBtn">Tính toán</button></div><div class="result" id="subnetResult">Nhập IP và tiền tố mạng.</div></article><article class="card span6"><div class="cardtitle"><h3>Tra cứu DNS</h3><span class="pill">DNS OVER HTTPS</span></div><p class="muted tiny">Tra cứu bản ghi DNS công khai qua Cloudflare DNS.</p><div class="field"><input id="dnsInput" value="example.com" placeholder="Nhập tên miền, ví dụ example.com" aria-label="Tên miền cần tra cứu"></div><div class="field"><select id="dnsType" aria-label="Loại bản ghi"><option value="A">A · IPv4</option><option value="AAAA">AAAA · IPv6</option><option value="MX">MX · Mail</option><option value="TXT">TXT · Văn bản</option><option value="NS">NS · Name server</option><option value="CNAME">CNAME · Bí danh</option></select><button class="btn" id="dnsBtn">Tra cứu</button></div><div class="result" id="dnsResult">Nhập tên miền để tra cứu.</div></article>
+<article class="card span6"><div class="cardtitle"><h3>Phân tích địa chỉ IP</h3><span class="pill">IPV4</span></div><p class="muted tiny">Nhận diện loại địa chỉ và dải mạng thường gặp.</p><div class="field"><input id="ipInfoInput" value="192.168.1.10" placeholder="Ví dụ 192.168.1.10"></div><div class="field"><button class="btn" id="ipInfoBtn">Phân tích IP</button></div><div class="result" id="ipInfoResult">Nhập địa chỉ IPv4 để phân tích.</div></article>
+<article class="card span6"><div class="cardtitle"><h3>Kiểm tra MAC Address</h3><span class="pill">ĐỊNH DẠNG</span></div><p class="muted tiny">Chuẩn hóa địa chỉ MAC và xác định địa chỉ unicast/multicast, locally administered.</p><div class="field"><input id="macInput" value="A4:5E:60:12:34:56" placeholder="AA:BB:CC:DD:EE:FF"></div><div class="field"><button class="btn" id="macBtn">Kiểm tra MAC</button></div><div class="result" id="macResult">Nhập địa chỉ MAC gồm 6 cặp hex.</div></article>
+<article class="card span6"><div class="cardtitle"><h3>Phân tích URL</h3><span class="pill">WEB ADDRESS</span></div><p class="muted tiny">Tách giao thức, tên máy chủ, cổng và đường dẫn của URL.</p><div class="field"><input id="urlInput" value="https://example.com:8443/path?q=net247" placeholder="https://example.com"></div><div class="field"><button class="btn" id="urlBtn">Phân tích URL</button></div><div class="result" id="urlResult">Nhập URL cần phân tích.</div></article>
+</div></section>
 
  <section class="page" id="about"><div class="heading"><div><div class="eyebrow">APPLICATION</div><h1>Giới thiệu & quyền</h1><p>Thông tin ứng dụng và phạm vi hoạt động.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Net247 Network Analyzer</h3><span class="pill">VERSION 2.0</span></div><p class="muted">Bộ tiện ích phân tích Wi-Fi, kiểm tra kết nối và chẩn đoán mạng cá nhân.</p><div class="rows"><div class="item"><b>Phiên bản hiện tại</b><b>2.0 Web UI</b></div><div class="item"><b>Nền tảng</b><b>Web responsive</b></div><div class="item"><b>Định hướng</b><b>Android native</b></div></div></article><article class="card span6"><div class="cardtitle"><h3>Quyền riêng tư & an toàn</h3><div class="miniico">◇</div></div><p class="muted tiny">Các chức năng quét chỉ dùng trong mạng bạn sở hữu hoặc được chủ mạng cho phép. Net247 không thu thập mật khẩu Wi-Fi, không bẻ khóa và không truy cập thiết bị trái phép.</p></article></div></section>
  <div class="footer">NET247 · WIFI & NETWORK TOOLS</div>
@@ -138,6 +142,43 @@ $('dnsBtn').onclick=async()=>{
  }catch(e){out.textContent='Tra cứu thất bại: '+e.message+'. Kiểm tra kết nối rồi thử lại.';}
 };
 $('dnsInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('dnsBtn').click();});
+
+function classifyIPv4(ip){
+ const a=ip.split('.').map(Number),x=a[0],y=a[1];
+ if(x===10||(x===172&&y>=16&&y<=31)||(x===192&&y===168))return 'Địa chỉ riêng (Private)';
+ if(x===127)return 'Loopback – máy hiện tại';
+ if(x===169&&y===254)return 'Link-local';
+ if(x===100&&y>=64&&y<=127)return 'CGNAT – mạng nhà cung cấp';
+ if(x>=224&&x<=239)return 'Multicast';
+ if(x===0)return 'Dải đặc biệt 0.0.0.0/8';
+ if(x>=240)return 'Dải dự trữ';
+ if(x===255&&a.slice(1).every(v=>v===255))return 'Broadcast giới hạn';
+ return 'Địa chỉ công cộng hoặc dải đặc biệt';
+}
+$('ipInfoBtn').onclick=()=>{
+ try{
+  const raw=$('ipInfoInput').value.trim(),n=ipNum(raw);
+  const a=raw.split('.').map(Number);
+  const bin=a.map(v=>v.toString(2).padStart(8,'0')).join('.');
+  $('ipInfoResult').textContent='Phân loại: '+classifyIPv4(raw)+'. Dạng nhị phân: '+bin+'. Giá trị số 32-bit: '+n+'.';
+ }catch(e){$('ipInfoResult').textContent=e.message;}
+};
+$('macBtn').onclick=()=>{
+ const raw=$('macInput').value.trim().replace(/[-.\s:]/g,'').toUpperCase();
+ if(!/^[0-9A-F]{12}$/.test(raw)){$('macResult').textContent='MAC không hợp lệ. Cần đúng 12 ký tự hex.';return;}
+ const octets=raw.match(/.{2}/g),first=parseInt(octets[0],16);
+ const multicast=(first&1)!==0,local=(first&2)!==0;
+ $('macResult').textContent='Chuẩn hóa: '+octets.join(':')+'. Loại: '+(multicast?'Multicast':'Unicast')+'. Quản trị: '+(local?'Locally administered':'Globally unique bit').'.';
+};
+$('urlBtn').onclick=()=>{
+ try{
+  let value=$('urlInput').value.trim();if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(value))value='https://'+value;
+  const u=new URL(value);
+  if(!['http:','https:'].includes(u.protocol))throw Error('Chỉ hỗ trợ URL HTTP/HTTPS.');
+  $('urlResult').textContent='Giao thức: '+u.protocol+' | Host: '+u.hostname+' | Cổng: '+(u.port||'(mặc định)')+' | Đường dẫn: '+u.pathname+' | Query: '+(u.search||'(không có)')+' | HTTPS: '+(u.protocol==='https:'?'Có':'Không');
+ }catch(e){$('urlResult').textContent='URL không hợp lệ: '+e.message;}
+};
+
 
 $('stabilityBtn').onclick=async()=>{
  const btn=$('stabilityBtn'),out=$('stabilityResult');
