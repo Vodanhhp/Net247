@@ -212,7 +212,7 @@ $('macBtn').onclick=()=>{
  if(!/^[0-9A-F]{12}$/.test(raw)){$('macResult').textContent='MAC không hợp lệ. Cần đúng 12 ký tự hex.';return;}
  const octets=raw.match(/.{2}/g),first=parseInt(octets[0],16);
  const multicast=(first&1)!==0,local=(first&2)!==0;
- $('macResult').textContent='Chuẩn hóa: '+octets.join(':')+'. Loại: '+(multicast?'Multicast':'Unicast')+'. Quản trị: '+(local?'Locally administered':'Globally unique bit').'.';
+ $('macResult').textContent='Chuẩn hóa: '+octets.join(':')+'. Loại: '+(multicast?'Multicast':'Unicast')+'. Quản trị: '+(local?'Locally administered':'Globally unique bit')+'.';
 };
 $('urlBtn').onclick=()=>{
  try{
