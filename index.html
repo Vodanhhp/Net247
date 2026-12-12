@@ -46,7 +46,7 @@
 
  <section class="page" id="devices"><div class="heading"><div><div class="eyebrow">LOCAL NETWORK</div><h1>Thiết bị LAN</h1><p>Quản lý các thiết bị đang kết nối cùng mạng nội bộ.</p></div></div><div class="grid"><article class="card all"><div class="cardtitle"><h3>Danh sách thiết bị</h3><span class="pill">CHƯA QUÉT</span></div><div class="empty"><div class="big">▤</div><b>Chưa có dữ liệu thiết bị</b><p class="tiny">Cần ứng dụng Android native để quét mạng nội bộ và hiển thị IP, tên máy, MAC (nếu hệ điều hành cho phép).</p><button class="btn" disabled>Chờ tích hợp Android</button></div><div class="notice">Net247 chỉ quét các thiết bị trên mạng bạn sở hữu hoặc được ủy quyền. Không dò mật khẩu hay truy cập trái phép.</div></article></div></section>
 
- <section class="page" id="wifi"><div class="heading"><div><div class="eyebrow">WIRELESS ANALYSIS</div><h1>Phân tích Wi-Fi</h1><p>Thông tin mạng không dây và chất lượng tín hiệu.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Thông tin điểm truy cập</h3><div class="miniico">◉</div></div><div class="empty"><div class="big">⌁</div><b>Chưa đọc được thông tin Wi-Fi</b><p class="tiny">SSID, BSSID, tần số, kênh và cường độ RSSI cần quyền hệ thống Android.</p></div></article><article class="card span6"><div class="cardtitle"><h3>Phân tích tín hiệu</h3><div class="miniico">▥</div></div><div class="empty"><div class="big">▥</div><b>Chưa có dữ liệu tín hiệu</b><p class="tiny">Bản Android sẽ hiển thị chất lượng sóng và thông tin kênh Wi-Fi.</p></div></article></div></section>
+ <section class="page" id="wifi"><div class="heading"><div><div class="eyebrow">WIRELESS ANALYSIS</div><h1>Phân tích Wi-Fi</h1><p>Thông tin mạng không dây và chất lượng tín hiệu.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Thông tin điểm truy cập</h3><div class="miniico">◉</div></div><div class="rows"><div class="item"><div><b>Loại kết nối ước tính</b><small>Network Information API</small></div><strong id="connType">Đang đọc…</strong></div><div class="item"><div><b>Tốc độ tải xuống ước tính</b><small>Do trình duyệt cung cấp</small></div><strong id="connDown">—</strong></div><div class="item"><div><b>Độ trễ ước tính</b><small>Không phải ping đo trực tiếp</small></div><strong id="connRtt">—</strong></div><div class="item"><div><b>Chế độ tiết kiệm dữ liệu</b></div><strong id="connSave">—</strong></div></div><div class="notice">Các giá trị trên do trình duyệt ước tính, không phải phép đo sóng Wi-Fi. SSID, BSSID, kênh và RSSI vẫn cần quyền Android native.</div></article><article class="card span6"><div class="cardtitle"><h3>Phân tích tín hiệu</h3><div class="miniico">▥</div></div><div class="rows"><div class="item"><b>Trạng thái online</b><strong id="wifiOnline">—</strong></div><div class="item"><b>IP công khai</b><strong id="publicIp">Đang tra cứu…</strong></div><div class="item"><b>Trình duyệt hỗ trợ API mạng</b><strong id="apiSupport">—</strong></div></div><div class="field"><button class="btn ghost" id="refreshNetworkInfo">↻ Cập nhật thông tin</button></div><div class="result" id="networkInfoResult">Thông tin mạng được lấy trực tiếp từ trình duyệt và dịch vụ IP công khai.</div></article></div></section>
 
  <section class="page" id="diagnostics"><div class="heading"><div><div class="eyebrow">NETWORK DIAGNOSTICS</div><h1>Chẩn đoán mạng</h1><p>Kiểm tra trạng thái Internet từ thiết bị hiện tại.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Kiểm tra truy cập máy chủ</h3><span class="pill">WEB TEST</span></div><p class="muted tiny">Thử gửi yêu cầu đến một địa chỉ web. Đây không phải phép đo ping ICMP.</p><div class="field"><input id="hostInput" value="https://www.google.com" aria-label="Địa chỉ kiểm tra"></div><div class="field"><button class="btn" id="checkBtn">Chạy kiểm tra</button></div><div class="result" id="checkResult">Sẵn sàng kiểm tra.</div></article><article class="card span6"><div class="cardtitle"><h3>Trạng thái thiết bị</h3><div class="miniico">⌁</div></div><div class="rows"><div class="item"><b>Kết nối Internet</b><strong id="diagOnline">—</strong></div><div class="item"><b>Trình duyệt</b><strong>Đang hoạt động</strong></div><div class="item"><b>Quét cổng / ping LAN</b><strong class="muted">Cần Android</strong></div></div></article></div></section>
 
@@ -138,6 +138,31 @@ $('dnsBtn').onclick=async()=>{
  }catch(e){out.textContent='Tra cứu thất bại: '+e.message+'. Kiểm tra kết nối rồi thử lại.';}
 };
 $('dnsInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('dnsBtn').click();});
+
+function updateBrowserNetwork(){
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ $('wifiOnline').textContent=navigator.onLine?'Online':'Offline';
+ $('apiSupport').textContent=c?'Có hỗ trợ':'Không hỗ trợ';
+ $('connType').textContent=c?(c.type||c.effectiveType||'Không xác định'):'Không hỗ trợ';
+ $('connDown').textContent=c&&Number.isFinite(c.downlink)?c.downlink+' Mbps':'Không có dữ liệu';
+ $('connRtt').textContent=c&&Number.isFinite(c.rtt)?c.rtt+' ms':'Không có dữ liệu';
+ $('connSave').textContent=c?(c.saveData?'Bật':'Tắt'):'Không hỗ trợ';
+}
+async function lookupPublicIp(){
+ const el=$('publicIp'); el.textContent='Đang tra cứu…';
+ try{
+  const r=await fetch('https://api.ipify.org?format=json',{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json(); el.textContent=d.ip||'Không xác định';
+ }catch(e){el.textContent='Không lấy được';$('networkInfoResult').textContent='Tra cứu IP công khai thất bại: '+e.message;}
+}
+$('refreshNetworkInfo').onclick=()=>{updateBrowserNetwork();lookupPublicIp();$('networkInfoResult').textContent='Đã cập nhật dữ liệu trình duyệt.';};
+updateBrowserNetwork();lookupPublicIp();
+const netApi=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+if(netApi&&netApi.addEventListener)netApi.addEventListener('change',updateBrowserNetwork);
+window.addEventListener('online',updateBrowserNetwork);
+window.addEventListener('offline',updateBrowserNetwork);
+
 
 </script>
 </body></html>
