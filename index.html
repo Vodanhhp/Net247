@@ -50,7 +50,7 @@
 
  <section class="page" id="diagnostics"><div class="heading"><div><div class="eyebrow">NETWORK DIAGNOSTICS</div><h1>Chẩn đoán mạng</h1><p>Kiểm tra trạng thái Internet từ thiết bị hiện tại.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Kiểm tra truy cập máy chủ</h3><span class="pill">WEB TEST</span></div><p class="muted tiny">Thử gửi yêu cầu đến một địa chỉ web. Đây không phải phép đo ping ICMP.</p><div class="field"><input id="hostInput" value="https://www.google.com" aria-label="Địa chỉ kiểm tra"></div><div class="field"><button class="btn" id="checkBtn">Chạy kiểm tra</button></div><div class="result" id="checkResult">Sẵn sàng kiểm tra.</div></article><article class="card span6"><div class="cardtitle"><h3>Trạng thái thiết bị</h3><div class="miniico">⌁</div></div><div class="rows"><div class="item"><b>Kết nối Internet</b><strong id="diagOnline">—</strong></div><div class="item"><b>Trình duyệt</b><strong>Đang hoạt động</strong></div><div class="item"><b>Quét cổng / ping LAN</b><strong class="muted">Cần Android</strong></div></div></article></div></section>
 
- <section class="page" id="tools"><div class="heading"><div><div class="eyebrow">NETWORK UTILITIES</div><h1>Công cụ mạng</h1><p>Các tiện ích tính toán địa chỉ IPv4 và subnet.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Máy tính subnet IPv4</h3><span class="pill">HOẠT ĐỘNG</span></div><div class="field"><input id="ipInput" value="192.168.1.10" aria-label="Địa chỉ IPv4" placeholder="192.168.1.10"></div><div class="field"><select id="prefix" aria-label="Prefix mạng"><option value="24">/24 · 255.255.255.0</option><option value="16">/16 · 255.255.0.0</option><option value="25">/25 · 255.255.255.128</option><option value="26">/26 · 255.255.255.192</option><option value="27">/27 · 255.255.255.224</option><option value="28">/28 · 255.255.255.240</option><option value="29">/29 · 255.255.255.248</option><option value="30">/30 · 255.255.255.252</option><option value="8">/8 · 255.0.0.0</option></select><button class="btn" id="calcBtn">Tính toán</button></div><div class="result" id="subnetResult">Nhập IP và tiền tố mạng.</div></article><article class="card span6"><div class="cardtitle"><h3>Thông tin Router / Gateway</h3><div class="miniico">⌂</div></div><div class="empty"><div class="big">⌂</div><b>Chưa đọc được Gateway</b><p class="tiny">Cần quyền truy cập thông tin mạng từ ứng dụng Android native.</p></div></article></div></section>
+ <section class="page" id="tools"><div class="heading"><div><div class="eyebrow">NETWORK UTILITIES</div><h1>Công cụ mạng</h1><p>Các tiện ích tính toán địa chỉ IPv4 và subnet.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Máy tính subnet IPv4</h3><span class="pill">HOẠT ĐỘNG</span></div><div class="field"><input id="ipInput" value="192.168.1.10" aria-label="Địa chỉ IPv4" placeholder="192.168.1.10"></div><div class="field"><select id="prefix" aria-label="Prefix mạng"><option value="24">/24 · 255.255.255.0</option><option value="16">/16 · 255.255.0.0</option><option value="25">/25 · 255.255.255.128</option><option value="26">/26 · 255.255.255.192</option><option value="27">/27 · 255.255.255.224</option><option value="28">/28 · 255.255.255.240</option><option value="29">/29 · 255.255.255.248</option><option value="30">/30 · 255.255.255.252</option><option value="8">/8 · 255.0.0.0</option></select><button class="btn" id="calcBtn">Tính toán</button></div><div class="result" id="subnetResult">Nhập IP và tiền tố mạng.</div></article><article class="card span6"><div class="cardtitle"><h3>Tra cứu DNS</h3><span class="pill">DNS OVER HTTPS</span></div><p class="muted tiny">Tra cứu bản ghi DNS công khai qua Cloudflare DNS.</p><div class="field"><input id="dnsInput" value="example.com" placeholder="Nhập tên miền, ví dụ example.com" aria-label="Tên miền cần tra cứu"></div><div class="field"><select id="dnsType" aria-label="Loại bản ghi"><option value="A">A · IPv4</option><option value="AAAA">AAAA · IPv6</option><option value="MX">MX · Mail</option><option value="TXT">TXT · Văn bản</option><option value="NS">NS · Name server</option><option value="CNAME">CNAME · Bí danh</option></select><button class="btn" id="dnsBtn">Tra cứu</button></div><div class="result" id="dnsResult">Nhập tên miền để tra cứu.</div></article></div></section>
 
  <section class="page" id="about"><div class="heading"><div><div class="eyebrow">APPLICATION</div><h1>Giới thiệu & quyền</h1><p>Thông tin ứng dụng và phạm vi hoạt động.</p></div></div><div class="grid"><article class="card span6"><div class="cardtitle"><h3>Net247 Network Analyzer</h3><span class="pill">VERSION 2.0</span></div><p class="muted">Bộ tiện ích phân tích Wi-Fi, kiểm tra kết nối và chẩn đoán mạng cá nhân.</p><div class="rows"><div class="item"><b>Phiên bản hiện tại</b><b>2.0 Web UI</b></div><div class="item"><b>Nền tảng</b><b>Web responsive</b></div><div class="item"><b>Định hướng</b><b>Android native</b></div></div></article><article class="card span6"><div class="cardtitle"><h3>Quyền riêng tư & an toàn</h3><div class="miniico">◇</div></div><p class="muted tiny">Các chức năng quét chỉ dùng trong mạng bạn sở hữu hoặc được chủ mạng cho phép. Net247 không thu thập mật khẩu Wi-Fi, không bẻ khóa và không truy cập thiết bị trái phép.</p></article></div></section>
  <div class="footer">NET247 · WIFI & NETWORK TOOLS</div>
@@ -58,18 +58,86 @@
 </div>
 <nav class="mobilebar"><button class="active" data-page="overview"><span>▦</span>Tổng quan</button><button data-page="devices"><span>▤</span>Thiết bị</button><button data-page="wifi"><span>◉</span>Wi-Fi</button><button data-page="diagnostics"><span>⌁</span>Chẩn đoán</button><button data-page="tools"><span>⌘</span>Công cụ</button></nav>
 <script>
+
 const $=id=>document.getElementById(id);
 const titles={overview:'Tổng quan',devices:'Thiết bị LAN',wifi:'Phân tích Wi-Fi',diagnostics:'Chẩn đoán mạng',tools:'Công cụ mạng',about:'Giới thiệu & quyền'};
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=titles[id]||'Tổng quan';window.scrollTo({top:0,behavior:'smooth'})}
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ $('crumb').textContent=titles[id]||'Tổng quan';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
-function online(){const ok=navigator.onLine;$('netMetric').textContent=ok?'Đang kết nối':'Mất kết nối';$('netMetric').style.color=ok?'var(--green)':'var(--red)';$('netDetail').textContent=ok?'Thiết bị có kết nối Internet':'Thiết bị hiện đang ngoại tuyến';$('onlineText').textContent=ok?'Online':'Offline';$('diagOnline').textContent=ok?'Online':'Offline'}
-window.addEventListener('online',online);window.addEventListener('offline',online);$('refreshBtn').onclick=online;online();
-$('platform').textContent=navigator.userAgent.includes('Android')?'Android · WebView/Browser':'Trình duyệt web';
-function ipNum(s){const a=s.trim().split('.');if(a.length!==4||a.some(x=>!/^(0|[1-9]\\d{0,2})$/.test(x)||+x>255))throw Error('Địa chỉ IPv4 không hợp lệ.');return a.reduce((n,x)=>(n*256+ +x)>>>0,0)>>>0}
-function ipStr(n){return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.')}
-function calc(){try{const ip=ipNum($('ipInput').value),p=+$('prefix').value,mask=(0xffffffff<<(32-p))>>>0,net=(ip&mask)>>>0,broad=(net|(~mask>>>0))>>>0,hosts=p>=31?Math.pow(2,32-p):Math.pow(2,32-p)-2;$('subnetResult').innerHTML='<b>Network:</b> '+ipStr(net)+'<br><b>Broadcast:</b> '+ipStr(broad)+'<br><b>Subnet mask:</b> '+ipStr(mask)+'<br><b>Host khả dụng:</b> '+hosts.toLocaleString('vi-VN')}catch(e){$('subnetResult').textContent=e.message}}
-$('calcBtn').onclick=calc;calc();
-$('checkBtn').onclick=async()=>{let u=$('hostInput').value.trim();if(!/^https?:\\/\\//i.test(u))u='https://'+u;const out=$('checkResult');out.textContent='Đang kiểm tra…';try{const start=performance.now();await fetch(u,{mode:'no-cors',cache:'no-store',signal:AbortSignal.timeout(7000)});out.innerHTML='<b style="color:var(--green)">Đã gửi yêu cầu.</b><br>Thời gian phản hồi trình duyệt: '+Math.round(performance.now()-start)+' ms (không phải ping ICMP).'}catch(e){out.innerHTML='<b style="color:var(--red)">Không xác nhận được kết nối.</b><br>Máy chủ có thể chặn yêu cầu từ trình duyệt.'}};
+function online(){
+ const ok=navigator.onLine;
+ $('netMetric').textContent=ok?'Có kết nối mạng':'Mất kết nối';
+ $('netMetric').style.color=ok?'var(--green)':'var(--red)';
+ $('netDetail').textContent=ok?'Trình duyệt báo thiết bị đang online':'Thiết bị hiện đang ngoại tuyến';
+ $('onlineText').textContent=ok?'Online':'Offline';
+ $('diagOnline').textContent=ok?'Online':'Offline';
+}
+window.addEventListener('online',online);
+window.addEventListener('offline',online);
+$('refreshBtn').onclick=online;
+online();
+$('platform').textContent=navigator.userAgent.includes('Android')?'Android · Trình duyệt':'Trình duyệt web';
+function ipNum(s){
+ const a=s.trim().split('.');
+ if(a.length!==4||a.some(x=>!/^(0|[1-9]\d{0,2})$/.test(x)||Number(x)>255)) throw Error('Địa chỉ IPv4 không hợp lệ.');
+ return a.reduce((n,x)=>(n*256+Number(x))>>>0,0)>>>0;
+}
+function ipStr(n){return [n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');}
+function calc(){
+ try{
+  const ip=ipNum($('ipInput').value),p=Number($('prefix').value);
+  const mask=p===0?0:(0xffffffff<<(32-p))>>>0;
+  const net=(ip&mask)>>>0,broad=(net|(~mask>>>0))>>>0;
+  const hosts=p>=31?Math.pow(2,32-p):Math.pow(2,32-p)-2;
+  $('subnetResult').innerHTML='<b>Network:</b> '+ipStr(net)+'<br><b>Broadcast:</b> '+ipStr(broad)+'<br><b>Subnet mask:</b> '+ipStr(mask)+'<br><b>Host khả dụng:</b> '+hosts.toLocaleString('vi-VN');
+ }catch(e){$('subnetResult').textContent=e.message;}
+}
+$('calcBtn').onclick=calc;
+$('ipInput').addEventListener('keydown',e=>{if(e.key==='Enter')calc();});
+$('prefix').addEventListener('change',calc);
+calc();
+$('checkBtn').onclick=async()=>{
+ let u=$('hostInput').value.trim();
+ const out=$('checkResult');
+ try{
+  const parsed=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);
+  if(!['http:','https:'].includes(parsed.protocol)) throw Error('Chỉ hỗ trợ HTTP hoặc HTTPS.');
+  out.textContent='Đang gửi yêu cầu…';
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  const start=performance.now();
+  try{
+   await fetch(parsed.href,{mode:'no-cors',cache:'no-store',signal:controller.signal});
+   out.textContent='Đã gửi được yêu cầu đến '+parsed.hostname+'. Thời gian: '+Math.round(performance.now()-start)+' ms. Đây không phải ping ICMP và không xác nhận mã HTTP.';
+  }finally{clearTimeout(timer);}
+ }catch(e){
+  out.textContent=e.name==='AbortError'?'Hết thời gian chờ (8 giây).':'Không gửi được yêu cầu: '+e.message;
+ }
+};
+$('dnsBtn').onclick=async()=>{
+ const domain=$('dnsInput').value.trim().replace(/\.$/,'');
+ const type=$('dnsType').value;
+ const out=$('dnsResult');
+ if(!/^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(\.([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?))*$/.test(domain)){
+  out.textContent='Tên miền không hợp lệ.';return;
+ }
+ out.textContent='Đang tra cứu DNS…';
+ try{
+  const url='https://cloudflare-dns.com/dns-query?name='+encodeURIComponent(domain)+'&type='+encodeURIComponent(type);
+  const response=await fetch(url,{headers:{accept:'application/dns-json'},cache:'no-store'});
+  if(!response.ok) throw Error('Máy chủ DNS trả về HTTP '+response.status);
+  const data=await response.json();
+  if(data.Status!==0){out.textContent='Không tìm thấy bản ghi. Mã DNS: '+data.Status;return;}
+  const answers=(data.Answer||[]).map(x=>x.data);
+  out.textContent=answers.length?answers.join('\n'):'Không có bản ghi '+type+' cho tên miền này.';
+ }catch(e){out.textContent='Tra cứu thất bại: '+e.message+'. Kiểm tra kết nối rồi thử lại.';}
+};
+$('dnsInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('dnsBtn').click();});
+
 </script>
 </body></html>
